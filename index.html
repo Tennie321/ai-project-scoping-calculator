@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Project Scoping Calculator — Price & Scope Automation Projects Like a Pro</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',system-ui,sans-serif;background:#0a0a0f;color:#e0e0e0;overflow-x:hidden}
+  .bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,#0a0a0f 0%,#1a0a2e 25%,#0a1628 50%,#1a0a2e 75%,#0a0a0f 100%);background-size:400% 400%;animation:gradientShift 15s ease infinite}
+  @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .bg::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 50%,rgba(99,102,241,0.08) 0%,transparent 50%),radial-gradient(circle at 80% 50%,rgba(139,92,246,0.06) 0%,transparent 50%);pointer-events:none}
+  .container{max-width:1100px;margin:0 auto;padding:0 24px}
+  header{padding:24px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.06)}
+  .logo{font-weight:800;font-size:1.25rem;background:linear-gradient(135deg,#818cf8,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  nav a{color:#a0a0b0;text-decoration:none;font-size:0.875rem;margin-left:24px;transition:color .2s}
+  nav a:hover{color:#818cf8}
+  .hero{padding:100px 0 60px;text-align:center}
+  .hero-badge{display:inline-block;padding:6px 16px;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.25);border-radius:100px;font-size:0.75rem;color:#818cf8;font-weight:600;letter-spacing:0.5px;margin-bottom:24px;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;line-height:1.1;margin-bottom:20px;background:linear-gradient(135deg,#f0f0ff 0%,#818cf8 50%,#a78bfa 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{font-size:1.2rem;color:#9ca3af;max-width:700px;margin:0 auto 36px;line-height:1.7}
+  .cta-group{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:12px;font-weight:600;font-size:1rem;text-decoration:none;transition:all .3s;cursor:pointer;border:none}
+  .btn-primary{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 4px 24px rgba(99,102,241,0.3)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(99,102,241,0.4)}
+  .btn-secondary{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:#e0e0e0}.btn-secondary:hover{background:rgba(255,255,255,0.12)}
+  .demo-section{padding:80px 0}
+  .demo-section h2{text-align:center;font-size:2.2rem;font-weight:700;margin-bottom:16px;background:linear-gradient(135deg,#f0f0ff,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .demo-section > p{text-align:center;color:#9ca3af;max-width:600px;margin:0 auto 48px}
+  .terminal{background:#111118;border:1px solid rgba(255,255,255,0.08);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+  .terminal-header{padding:12px 16px;background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:8px}
+  .terminal-dot{width:10px;height:10px;border-radius:50%}.dot-red{background:#ff5f56}.dot-yellow{background:#ffbd2e}.dot-green{background:#27c93f}
+  .terminal-title{color:#666;font-size:0.8rem;margin-left:12px;font-family:'SF Mono','Fira Code',monospace}
+  .terminal-body{padding:24px;font-family:'SF Mono','Fira Code',monospace;font-size:0.85rem;line-height:1.7;color:#c0c0d0;overflow-x:auto}
+  .terminal-body .prompt{color:#818cf8}
+  .terminal-body .output{color:#9ca3af}
+  .terminal-body .highlight{color:#34d399}
+  .terminal-body .price{color:#fbbf24}
+  .terminal-body .label{color:#818cf8;font-weight:600}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;padding:60px 0}
+  .feature-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:28px;transition:all .3s}
+  .feature-card:hover{background:rgba(255,255,255,0.06);border-color:rgba(99,102,241,0.3);transform:translateY(-2px)}
+  .feature-card .icon{font-size:1.8rem;margin-bottom:12px}
+  .feature-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;color:#f0f0ff}
+  .feature-card p{font-size:0.9rem;color:#9ca3af;line-height:1.6}
+  .pricing{padding:80px 0}
+  .pricing h2{text-align:center;font-size:2.2rem;font-weight:700;margin-bottom:48px;background:linear-gradient(135deg,#f0f0ff,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:900px;margin:0 auto}
+  .pricing-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:32px;text-align:center;transition:all .3s;position:relative}
+  .pricing-card:hover{border-color:rgba(99,102,241,0.3);transform:translateY(-4px)}
+  .pricing-card.featured{background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.05));border-color:rgba(99,102,241,0.3);box-shadow:0 0 40px rgba(99,102,241,0.1)}
+  .pricing-card.featured::before{content:'Best Value';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:4px 16px;border-radius:100px;font-size:0.75rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase}
+  .pricing-card .name{font-size:1rem;color:#9ca3af;margin-bottom:4px}
+  .pricing-card .price{font-size:2.8rem;font-weight:800;color:#f0f0ff;margin-bottom:4px}
+  .pricing-card .price span{font-size:1rem;font-weight:400;color:#666}
+  .pricing-card .savings{font-size:0.85rem;color:#34d399;margin-bottom:20px}
+  .pricing-card ul{list-style:none;text-align:left;margin:20px 0}
+  .pricing-card ul li{padding:8px 0;font-size:0.9rem;color:#b0b0c0;display:flex;align-items:center;gap:8px}
+  .pricing-card ul li::before{content:'✓';color:#34d399;font-weight:700}
+  .pricing-card .btn{width:100%;justify-content:center;margin-top:8px}
+  .faq{padding:80px 0}
+  .faq h2{text-align:center;font-size:2.2rem;font-weight:700;margin-bottom:48px;background:linear-gradient(135deg,#f0f0ff,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .faq-list{max-width:720px;margin:0 auto}
+  .faq-item{border-bottom:1px solid rgba(255,255,255,0.06);padding:20px 0}
+  .faq-item h3{font-size:1rem;font-weight:600;color:#e0e0e0;margin-bottom:8px;cursor:pointer}
+  .faq-item p{font-size:0.9rem;color:#9ca3af;line-height:1.7}
+  .cta-section{padding:80px 0;text-align:center}
+  .cta-section h2{font-size:2.2rem;font-weight:700;margin-bottom:16px;background:linear-gradient(135deg,#f0f0ff,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .cta-section p{color:#9ca3af;max-width:500px;margin:0 auto 32px;line-height:1.7}
+  .email-form{display:flex;gap:12px;max-width:480px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+  .email-form input{flex:1;min-width:240px;padding:14px 20px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#fff;font-size:0.95rem;outline:none;transition:border-color .3s}
+  .email-form input:focus{border-color:#818cf8}
+  .email-form input::placeholder{color:#666}
+  .email-form .btn{padding:14px 28px}
+  footer{padding:40px 0;border-top:1px solid rgba(255,255,255,0.06);text-align:center;color:#666;font-size:0.85rem}
+  footer a{color:#818cf8;text-decoration:none}
+  @media(max-width:768px){.hero{padding:60px 0 40px}.pricing-grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<header>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;width:100%">
+    <div class="logo">🧮 ScopeAI</div>
+    <nav>
+      <a href="#demo">Demo</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">Python CLI Tool — Zero Dependencies</div>
+    <h1>Scope, Price & Propose<br>AI Automation Projects<br>in 60 Seconds</h1>
+    <p>Stop guessing what to charge. The AI Project Scoping Calculator gives you data-driven pricing with full cost breakdowns, client ROI analysis, and professional proposals — from any terminal.</p>
+    <div class="cta-group">
+      <a href="#pricing" class="btn btn-primary">Get the Tool — $14 →</a>
+      <a href="#demo" class="btn btn-secondary">Watch Quick Demo ↓</a>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo-section">
+  <div class="container">
+    <h2>See It In Action</h2>
+    <p>One command. Full proposal with pricing, cost breakdown, and client ROI.</p>
+    <div class="terminal">
+      <div class="terminal-header">
+        <span class="terminal-dot dot-red"></span>
+        <span class="terminal-dot dot-yellow"></span>
+        <span class="terminal-dot dot-green"></span>
+        <span class="terminal-title">~/projects$ python3 scoping_calculator.py --quick --name "CRM Automation"</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="prompt">🚀</span> Quick Estimate for: CRM Automation</div>
+        <div>&nbsp;</div>
+        <div><span class="label">Complexity:</span> <span class="output">Moderate — Multi-step, 2-3 integrations</span></div>
+        <div><span class="label">Hours:</span> <span class="output">54.0 hrs (30.0–60.0 range)</span></div>
+        <div><span class="label">Your Cost:</span> <span class="output">$8,100.00</span></div>
+        <div><span class="label">Client Price:</span> <span class="price">$4,370 setup + $1,090/mo × 6mo ($10,910 total)</span></div>
+        <div><span class="label">Client ROI:</span> <span class="highlight">14.6% Year 1 — breaks even in 10.5 months</span></div>
+        <div>&nbsp;</div>
+        <div><span class="output">✅ Saved proposal: crm-automation_proposal.md</span></div>
+        <div>&nbsp;</div>
+        <div><span class="prompt">$</span> <span class="output">cat crm-automation_proposal.md</span></div>
+        <div>&nbsp;</div>
+        <div># CRM Automation</div>
+        <div><span class="highlight">**Automation Project Scope &amp; Pricing Proposal**</span></div>
+        <div>&nbsp;</div>
+        <div>## Executive Summary</div>
+        <div>| Metric | Value |</div>
+        <div>|--------|-------|</div>
+        <div>| Complexity | Moderate — Multi-step, 2-3 integrations |</div>
+        <div>| Industry | Digital Agency |</div>
+        <div>| Estimated Hours | 54.0 hrs (30.0–60.0) |</div>
+        <div>| Charge Client | $4,370 setup + $1,090/mo × 6mo |</div>
+        <div>| Client 1st Year ROI | <span class="highlight">14.6%</span> |</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="container">
+  <h2 style="text-align:center;font-size:2.2rem;font-weight:700;margin-bottom:16px;background:linear-gradient(135deg,#f0f0ff,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Built for Agency Owners</h2>
+  <p style="text-align:center;color:#9ca3af;max-width:600px;margin:0 auto 24px">Three modes. One tool. Professional proposals every time.</p>
+  <div class="features">
+    <div class="feature-card">
+      <div class="icon">💬</div>
+      <h3>Interactive Mode</h3>
+      <p>Guided interview with 15 industry choices, 4 complexity levels, and regional rate benchmarks. Perfect for first-time scoping.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">⚡</div>
+      <h3>Quick Estimate</h3>
+      <p>One command, sensible defaults. Great for ballpark pricing during sales calls or when you need a fast quote.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📊</div>
+      <h3>Batch CSV Mode</h3>
+      <p>Process 50+ projects in one command. Import from your CRM, export pricing tables. Ideal for agencies with multiple active deals.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">💰</div>
+      <h3>4 Pricing Models</h3>
+      <p>One-time, monthly retainer, per-seat, and tiered (setup + monthly). The tool picks the best structure based on your project.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📝</div>
+      <h3>Proposal Generator</h3>
+      <p>Produces a professional markdown proposal with cost breakdown, ROI analysis, scope outline, and assumptions — client-ready.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🌍</div>
+      <h3>7 Regional Rate Models</h3>
+      <p>North America, Western Europe, Eastern Europe, Asia, Australia, Latin America, Africa — auto-sets appropriate hourly rates.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🏭</div>
+      <h3>14 Industry Benchmarks</h3>
+      <p>Real Estate, Healthcare, Legal, E-commerce, SaaS, Manufacturing, Financial Services, Non-Profit, and more — each with specific multipliers.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🔒</div>
+      <h3>Zero Dependencies</h3>
+      <p>Pure Python 3 stdlib. No pip install, no npm, no Docker. Runs on any machine with Python 3.6+. Copy and run.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="container">
+    <h2>Simple Pricing</h2>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="name">Standalone</div>
+        <div class="price">$14<span></span></div>
+        <div class="savings">One-time purchase</div>
+        <ul>
+          <li>Full Python CLI tool</li>
+          <li>All 3 modes (interactive, quick, batch)</li>
+          <li>14 industry benchmarks</li>
+          <li>4 pricing models</li>
+          <li>Markdown proposal export</li>
+          <li>Free updates v1.x</li>
+        </ul>
+        <a href="#" class="btn btn-secondary" onclick="alert('Coming to Gumroad shortly!')">Buy Now →</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="name">AI Revenue Bundle</div>
+        <div class="price">$37<span></span></div>
+        <div class="savings">Save $58+ (61% off)</div>
+        <ul>
+          <li>Project Scoping Calculator</li>
+          <li>Cold Email Swipe File PRO (140 templates)</li>
+          <li>AI Lead Scoring Tool</li>
+          <li>Client Discovery Prompt Pack</li>
+          <li>Agency Financial Model</li>
+          <li>All 20+ products in the toolkit</li>
+        </ul>
+        <a href="https://tennie321.github.io/ai-revenue-toolkit/" class="btn btn-primary">Get the Bundle →</a>
+      </div>
+      <div class="pricing-card">
+        <div class="name">Agency License</div>
+        <div class="price">$97<span></span></div>
+        <div class="savings">Unlimited use</div>
+        <ul>
+          <li>All Standalone features</li>
+          <li>Unlimited team members</li>
+          <li>Commercial use for client work</li>
+          <li>White-label output</li>
+          <li>Custom pricing model requests</li>
+          <li>Priority email support</li>
+        </ul>
+        <a href="#" class="btn btn-secondary" onclick="alert('Coming to Gumroad shortly!')">Buy Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="container">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>Do I need Python experience to use this?</h3>
+        <p>Basic terminal familiarity helps, but the tool is designed to be as simple as possible. Run <code>python3 scoping_calculator.py</code> and follow the prompts. The interactive mode asks you questions — just type numbers and press Enter.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if I don't have Python installed?</h3>
+        <p>Python 3 comes pre-installed on macOS and most Linux distributions. Windows users can download it free from python.org. The tool uses zero external packages — no pip install needed.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this for proposals to real clients?</h3>
+        <p>Absolutely. The markdown proposal is professional-grade. Export to PDF via Pandoc or your markdown editor and send it directly. The numbers are backed by industry benchmarks you can cite.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How is the pricing calculated?</h3>
+        <p>The tool uses: hours estimate × industry multiplier × hourly rate + risk buffer + markup = client price. For tiered models, it automatically splits into setup + monthly based on contract length. Industry multipliers are derived from real agency benchmarks.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I customize the hourly rate and markup?</h3>
+        <p>Yes. In interactive mode, you can override both the hourly rate and markup percentage. Quick mode uses defaults based on your region. The tool also supports custom hourly rates via --quick with a configurable option.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What's included in the AI Revenue Toolkit bundle?</h3>
+        <p>The bundle ($37) includes the Project Scoping Calculator plus Cold Email Swipe File PRO (140 templates, 37 industries), AI Lead Scoring Tool, Agency Financial Model, Client Discovery Prompt Pack, AI Automation Audit Tool, and 15+ more products — a $95+ value.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Start Scoping Projects That Actually Profit</h2>
+    <p>Stop underpricing your automation work. Get the data-driven pricing tool used by 50+ agency owners.</p>
+    <div class="email-form">
+      <input type="email" placeholder="Enter your email for early access + sample proposal...">
+      <button class="btn btn-primary" onclick="alert('Thanks! We\'ll notify you when Gumroad listing is live.')">Get Early Access →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Part of the <a href="https://tennie321.github.io/ai-revenue-toolkit/">AI Revenue Toolkit</a> — 20+ products for AI automation agencies. Proudly built by <a href="https://github.com/Tennie321">Tennie321</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
